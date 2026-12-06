@@ -261,7 +261,7 @@ export default function learning(pi: ExtensionAPI): void {
     if (action === "concept") {
       if (pending(state)) throw new Error("Answer/skip the pending check first, or ask a plain clarification without opening a detour.");
       commit(ctx, { type: "detour", topic: value });
-      await ask(`Explain prerequisite ${value} using our codebase where relevant, then offer to return to the saved goal.`, ctx); return;
+      await ask(`Explain prerequisite ${value} using our codebase where relevant, then offer to return to the saved goal. The detour is already recorded by the command; do not record it again.`, ctx); return;
     }
     if (action === "back") {
       commit(ctx, { type: "return" }); await ask("Return from the concept detour to our original learning goal/plan. Don't skip unfinished steps.", ctx); return;
