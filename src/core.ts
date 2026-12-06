@@ -66,6 +66,8 @@ export function validateQuestion(q: Question): void {
     for (const o of q.options) { text(o.id, "Option ID", 80); text(o.label, "Option label", 1000); }
     if (new Set(q.options.map(o => o.id)).size !== q.options.length || new Set(q.options.map(o => o.label)).size !== q.options.length) throw new Error("Options must have unique IDs and labels.");
     if (!q.options.some(o => o.id === q.expected)) throw new Error("Committed answer must be an option ID.");
+    const right = q.options.find(o => o.id === q.expected)!.label.length, wrong = Math.max(...q.options.filter(o => o.id !== q.expected).map(o => o.label.length));
+    if (right > 40 && right > wrong * 1.5) throw new Error("The correct option is much longer than every distractor, which gives it away. Rewrite the options with similar length and detail, then pose the question again.");
   } else if (q.kind !== "short" || q.options.length) throw new Error("Short answers must have no options.");
 }
 export function pending(state: State): Question | undefined {

@@ -73,7 +73,7 @@ async function rpcQuestion(kind: "mcq" | "short" | "baseline"): Promise<void> {
       const event = JSON.parse(line); events.push(event);
       if (event.type === "extension_ui_request" && ["select", "editor"].includes(event.method)) {
         dialogSeen = true;
-        child.stdin.write(JSON.stringify({ type: "extension_ui_response", id: event.id, value: event.method === "select" ? event.options[0] : "Read backing storage after a cache miss." }) + "\n");
+        child.stdin.write(JSON.stringify({ type: "extension_ui_response", id: event.id, value: event.method === "select" ? event.options.find((o: string) => o.includes("Reading the backing database")) : "Read backing storage after a cache miss." }) + "\n");
       }
       if (event.type === "response" && event.id === "new-session" && event.success) child.stdin.write(JSON.stringify({ id: "ordinary", type: "prompt", message: "Ordinary Pi mode; no learning." }) + "\n");
       if (event.type === "agent_settled") {

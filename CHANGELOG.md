@@ -4,6 +4,8 @@
 
 - MCQ options are shown in a deterministic per-question shuffled order. Found in a real-model
   run (Pi 1.8.0 with a hosted NVIDIA model): the correct option was first and longest.
+- MCQ validation rejects a correct option over 1.5x longer than every distractor (seen again in real-model runs). A rejected question no longer uses up the run's one question.
+- Host smoke picks options by label, since display order is shuffled.
 - Teaching policy: parallel option length, and check expected answers against the exact lines read.
 
 ## 0.1.0-alpha.1

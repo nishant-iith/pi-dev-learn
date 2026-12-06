@@ -170,8 +170,10 @@ export default function learning(pi: ExtensionAPI): void {
       const kind = params.kind;
       if (kind !== "mcq" && kind !== "short") throw new Error("Invalid question kind.");
       const q: Question = { ...params, kind, id: randomUUID() };
-      checkFreshQuestion(q, await freshness(state.root, state.sources.filter(s => q.sourceIds.includes(s.id))));
-      commit(ctx, { type: "question", question: q });
+      try {
+        checkFreshQuestion(q, await freshness(state.root, state.sources.filter(s => q.sourceIds.includes(s.id))));
+        commit(ctx, { type: "question", question: q });
+      } catch (e) { questionPosedThisRun = false; throw e; } // A rejected question must not use up the run's one question.
       const a = await collect(ctx, signal);
       return a ? result(reportAnswer(a), { questionId: q.id, attemptId: a.id }) : result(`Pending question ${q.id}: ${q.prompt}\n${displayOrder(q).map(o => `${o.id}: ${o.label}`).join("\n")}\nUse /learn answer, /learn skip or /learn reveal. No answer accepted; end here.`, { questionId: q.id, pending: true }, true);
     },

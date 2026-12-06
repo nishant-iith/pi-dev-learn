@@ -85,3 +85,11 @@ test("displayOrder is a stable permutation that does not mutate the question", a
   const firstPositions = new Set(Array.from({ length: 40 }, (_, i) => displayOrder({ ...q, id: `q-${i}` })[0].id));
   assert.ok(firstPositions.size >= 3, "shuffle should spread the first option");
 });
+
+test("MCQ validation rejects a correct option that is far longer than every distractor", async () => {
+  const { validateQuestion } = await import("../src/core.ts");
+  const base = { id: "q2", kind: "mcq" as const, prompt: "p", expected: "a", rubric: "r", sourceIds: [] };
+  const long = "It matches the URL rule and returns the value of the view function with arguments";
+  assert.throws(() => validateQuestion({ ...base, options: [{ id: "a", label: long }, { id: "b", label: "It builds a rule" }, { id: "c", label: "It adds OPTIONS" }] }), /much longer/);
+  assert.doesNotThrow(() => validateQuestion({ ...base, options: [{ id: "a", label: long }, { id: "b", label: long.replace("matches", "creates") }, { id: "c", label: "Short" + long.slice(5, 60) }] }));
+});
