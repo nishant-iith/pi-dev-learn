@@ -6,7 +6,7 @@ import type { ExtensionAPI, ExtensionContext, ExtensionCommandContext } from "@e
 import { Text } from "@earendil-works/pi-tui";
 import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
-import { ENTRY, TOOLS, answer, apply, empty, makeEvent, pending, progress, replay, text } from "./core.ts";
+import { ENTRY, TOOLS, answer, displayOrder, apply, empty, makeEvent, pending, progress, replay, text } from "./core.ts";
 import type { State, Payload, Question, Attempt } from "./core.ts";
 import { freshness, listSource, projectRoot, readSource, searchSource } from "./source.ts";
 
@@ -78,10 +78,11 @@ export default function learning(pi: ExtensionAPI): void {
     try {
       let value: string | undefined, unknown = false;
       if (q.kind === "mcq") {
-        const labels = q.options.map((o, i) => `${i + 1}. ${o.label}`);
+        const shown = displayOrder(q);
+        const labels = shown.map((o, i) => `${i + 1}. ${o.label}`);
         const choice = await ctx.ui.select(q.prompt, [...labels, "I don't know", "Answer later"], { signal });
         if (choice === "I don't know") { unknown = true; value = "I don't know"; }
-        else if (choice && labels.includes(choice)) value = q.options[labels.indexOf(choice)].id;
+        else if (choice && labels.includes(choice)) value = shown[labels.indexOf(choice)].id;
       } else {
         const entered = await ctx.ui.editor(`${q.prompt}\nSubmit your answer; Escape to answer later.`);
         if (entered?.trim()) value = entered;
@@ -172,7 +173,7 @@ export default function learning(pi: ExtensionAPI): void {
       checkFreshQuestion(q, await freshness(state.root, state.sources.filter(s => q.sourceIds.includes(s.id))));
       commit(ctx, { type: "question", question: q });
       const a = await collect(ctx, signal);
-      return a ? result(reportAnswer(a), { questionId: q.id, attemptId: a.id }) : result(`Pending question ${q.id}: ${q.prompt}\n${q.options.map(o => `${o.id}: ${o.label}`).join("\n")}\nUse /learn answer, /learn skip or /learn reveal. No answer accepted; end here.`, { questionId: q.id, pending: true }, true);
+      return a ? result(reportAnswer(a), { questionId: q.id, attemptId: a.id }) : result(`Pending question ${q.id}: ${q.prompt}\n${displayOrder(q).map(o => `${o.id}: ${o.label}`).join("\n")}\nUse /learn answer, /learn skip or /learn reveal. No answer accepted; end here.`, { questionId: q.id, pending: true }, true);
     },
     renderCall: (args, theme) => new Text(theme.fg("toolTitle", "Practice check") + "\n" + (args.prompt ?? ""), 0, 0),
     renderResult: (r) => new Text(r.content.filter(c => c.type === "text").map(c => c.text).join("\n"), 0, 0),

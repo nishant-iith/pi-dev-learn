@@ -23,6 +23,12 @@ Read relevant source first. Commit a clear expected answer and rubric before pos
 For MCQ expected is a stable option ID. Supply plausible distinct options, not trick wording.
 For short answers options must be empty; accept alternate valid wording/implementations.
 Do not include the solution in the learner-visible prompt/options by accident.
+Make MCQ options parallel in length, detail and tone. The correct option must not be the
+longest or most specific one. Wrong options should be mistakes a learner would really make.
+The extension shuffles display order, so do not rely on option position.
+Ask only what the source ranges you read actually show. Check each expected answer and
+rubric against those exact lines before committing. Do not blur neighbouring steps, for
+example what a function does itself versus what happened earlier in the call chain.
 
 learn_check uses Pi's native selection/editor UI when available. If it returns pending
 or cancelled, end your response without teaching the next step, grading or revealing.

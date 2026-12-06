@@ -94,7 +94,7 @@ One track per Pi session in this alpha. For another goal, use a new Pi session.
 For an old track, use Pi's `/resume` to reopen its session, then `/learn resume` if paused.
 No automatic cross-session learner profile or checkpoint import/export yet.
 
-MCQ options keep stable IDs/order. Escape or “Answer later” leaves a question pending;
+MCQ options keep stable IDs; display order is a deterministic per-question shuffle so position gives nothing away. Escape or “Answer later” leaves a question pending;
 no answer is invented. Answer, skip or reveal it before posing another question.
 Use normal chat for clarification. Only `/learn answer ...` submits a chat answer.
 Hints requested in ordinary prose are not included in the explicit command hint counter.

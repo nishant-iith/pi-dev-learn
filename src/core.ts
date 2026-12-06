@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 export const ENTRY = "pi-dev-learn/v1";
 export const TOOLS = ["learn_code", "learn_check", "learn_record"];
@@ -161,4 +161,20 @@ export function progress(s: State): string {
     s.detours.length ? `Concept detours: ${s.detours.join(" → ")}` : "",
     q ? `Pending: ${q.prompt}\nUse /learn answer, /learn hint, /learn skip or /learn reveal.` : "No pending question.",
   ].filter(Boolean).join("\n");
+}
+
+/**
+ * Display order for MCQ options. Models tend to put the correct option first and make it the
+ * longest, so the learner would pass by position. The order is a deterministic shuffle seeded
+ * by the question ID: stable across redraws, resume and replay, and no stored state is added.
+ * Option IDs are unchanged; grading and /learn answer still use IDs.
+ */
+export function displayOrder(q: Question): Option[] {
+  const out = [...q.options];
+  const seed = createHash("sha256").update(q.id).digest();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = seed[i % seed.length] % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }

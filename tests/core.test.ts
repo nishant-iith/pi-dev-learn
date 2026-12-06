@@ -74,3 +74,14 @@ test("detour stack preserves goal and returns without losing progress", () => {
   assert.deepEqual(s.detours, ["Redis"]);
   assert.equal(s.goal, "Understand cache misses");
 });
+
+test("displayOrder is a stable permutation that does not mutate the question", async () => {
+  const { displayOrder } = await import("../src/core.ts");
+  const q = { id: "q-1", kind: "mcq" as const, prompt: "p", options: ["a", "b", "c", "d"].map(id => ({ id, label: id.toUpperCase() })), expected: "a", rubric: "r", sourceIds: [] };
+  const first = displayOrder(q), again = displayOrder(q);
+  assert.deepEqual(first, again);
+  assert.deepEqual(first.map(o => o.id).sort(), ["a", "b", "c", "d"]);
+  assert.deepEqual(q.options.map(o => o.id), ["a", "b", "c", "d"]);
+  const firstPositions = new Set(Array.from({ length: 40 }, (_, i) => displayOrder({ ...q, id: `q-${i}` })[0].id));
+  assert.ok(firstPositions.size >= 3, "shuffle should spread the first option");
+});
