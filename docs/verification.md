@@ -83,4 +83,14 @@ not established safe; clients should not treat the fixture as proof otherwise.
 - npm publication or remote package upgrade behavior. GitHub private vulnerability
   reporting is enabled. Pinned GitHub installation is checked separately at publication.
 
+## Published GitHub install check
+
+Published prerelease: https://github.com/nishant-iith/pi-dev-learn/releases/tag/v0.1.0-alpha.1.
+After publication, the exact pinned source
+`git:github.com/nishant-iith/pi-dev-learn@v0.1.0-alpha.1` was installed through Pi's normal
+package command into a fresh temporary agent profile. `/learn help` loaded from that
+installed package; removal cleared its package setting. No personal profile changes,
+real credentials or inference requests were used. This is a basic install/load/remove
+check, not remote upgrade coverage or a tutoring-quality evaluation.
+
 This is a usable development alpha, not a production-readiness or security certification.
