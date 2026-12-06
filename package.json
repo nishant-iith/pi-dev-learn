@@ -1,0 +1,36 @@
+{
+  "name": "pi-dev-learn",
+  "version": "0.1.0-alpha.1",
+  "description": "Opt-in, code-grounded developer learning inside Pi.",
+  "type": "module",
+  "license": "MIT",
+  "author": "nishant-iith",
+  "repository": { "type": "git", "url": "git+https://github.com/nishant-iith/pi-dev-learn.git" },
+  "homepage": "https://github.com/nishant-iith/pi-dev-learn#readme",
+  "bugs": { "url": "https://github.com/nishant-iith/pi-dev-learn/issues" },
+  "keywords": ["pi-package", "learning", "codebase", "developer-tools"],
+  "engines": { "node": ">=22.19.0" },
+  "files": ["src", "resources", "README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CHANGELOG.md", "docs"],
+  "pi": { "extensions": ["./src/extension.ts"] },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
+    "@types/node": "^24.0.0",
+    "typebox": "1.3.27",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test",
+    "test:host": "node --experimental-strip-types scripts/host-smoke.ts",
+    "pack:check": "npm pack --dry-run --ignore-scripts"
+  }
+}
