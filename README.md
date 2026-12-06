@@ -156,8 +156,9 @@ session storage/deletion behavior. No external data directory is created by the 
 - Questions are single-submit checks; repeated practice uses a new question. Feedback,
   retry scheduling, richer rubrics and saved-draft recovery can improve later.
 - Physical TUI behavior and real-model teaching quality still need user testing.
-- Local checks were run on Windows/Node 24. Cross-platform CI is provided, not yet proof
-  that macOS/Linux have passed. Pi compatibility is intentionally pinned to 1.8.0.
+- Local checks ran on Windows/Node 24. Automated typecheck, tests, real-host fixture and
+  package checks also passed in Windows, macOS and Linux CI. Physical terminal/user
+  testing remains separate. Pi compatibility is intentionally pinned to 1.8.0.
 
 ### Noninteractive/RPC behavior
 

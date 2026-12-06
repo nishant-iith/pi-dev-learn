@@ -11,8 +11,11 @@ No npm publication is required. Live cross-platform CI status is available in it
 
 - `npm run typecheck`: passed.
 - `npm test`: 33 tests; 32 passed, one Windows symlink-creation test skipped because this
-  account lacks symlink privilege. Linux/macOS CI is expected to exercise it; not yet run.
+  account lacks symlink privilege. Linux/macOS CI subsequently passed, including source
+  tests on their native runners.
 - `npm run test:host`: passed against real Pi CLI processes, not only mocks.
+- GitHub CI passed typecheck/tests, real-host smoke and package checks on Windows,
+  macOS and Linux: https://github.com/nishant-iith/pi-dev-learn/actions/runs/47642010464.
 - `npm run pack:check`: inspected package manifest/content allowlist; no runtime Pi bundle,
   research checkout, node_modules, tests, personal sessions or credentials in the tarball.
 
@@ -71,12 +74,13 @@ not established safe; clients should not treat the fixture as proof otherwise.
 
 - Physical terminal keyboard/resize/IME behavior with a real user.
 - Actual-provider quality, teaching usefulness, semantic grading accuracy or learning gains.
-- Native macOS/Linux execution; the CI matrix exists but has not run remotely.
+- Physical terminal/user interaction on macOS/Linux. Automated native CI passed, but
+  this does not establish human-facing keyboard/IME behavior.
 - Real-host automatic compaction/tree navigation/fork races. Branch replay and resumed
   context are covered at adapter/core level, not the complete physical UI sequence.
 - Secure filesystem isolation, exhaustive secret detection, hostile extension containment.
 - Compatibility beyond the pinned Pi version or Node versions beyond the local one.
 - npm publication or remote package upgrade behavior. GitHub private vulnerability
-  reporting is enabled; GitHub release/install verification is recorded separately below.
+  reporting is enabled. Pinned GitHub installation is checked separately at publication.
 
 This is a usable development alpha, not a production-readiness or security certification.

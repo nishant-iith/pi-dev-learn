@@ -11,11 +11,13 @@
 ## Before a public release
 
 - Test the physical TUI with junior and experienced developers on real projects.
-- Run the GitHub CI matrix; native macOS/Linux/Windows smoke checks.
+- Automated GitHub CI passed on macOS/Linux/Windows. Complete physical terminal/user checks.
 - Evaluate real configured models; report failures/cost rather than infer quality from mocks.
-- Review names/license/authorship and replace distribution placeholders with the real repository.
+- Repository metadata, MIT attribution and pinned GitHub distribution are configured;
+  review them again before promoting beyond alpha.
 - Investigate Windows immediate-EOF RPC shutdown behavior; keep the known limitation visible.
-- Review package contents, dependencies, secret exposure and installation/removal.
+- Local package contents/known-secret-pattern and isolated install/removal checks passed;
+  continue reviewing dependencies and exposure on each release.
 - Record a scrubbed demo; verify source references and explanations by hand.
 
 ## Potential improvements, not promises
