@@ -2,12 +2,13 @@
 
 ## Unreleased
 
-Verified through a real pty terminal (Pi 1.8.0 interactive TUI): MCQ select dialog renders, arrow + enter records the answer.
+Verified through a real pty terminal (Pi 1.8.0 interactive TUI): MCQ select dialog renders, arrow + enter records the answer; the multiline editor saves a short answer as typed; Escape leaves the question pending with nothing invented.
 
 - MCQ options are shown in a deterministic per-question shuffled order. Found in a real-model
   run (Pi 1.8.0 with a hosted NVIDIA model): the correct option was first and longest.
 - MCQ validation rejects a correct option over 1.5x longer than every distractor (seen again in real-model runs). A rejected question no longer uses up the run's one question.
 - /learn concept tells the model the detour is already recorded (a real run saved it twice).
+- Teaching policy: optional plain-chat prediction before a non-obvious step (idea from LearnHarness; no code or prompts copied).
 - Host smoke picks options by label, since display order is shuffled.
 - Teaching policy: parallel option length, and check expected answers against the exact lines read.
 
